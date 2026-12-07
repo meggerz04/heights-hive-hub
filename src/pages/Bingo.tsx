@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, ExternalLink, Sparkles } from "lucide-react";
+import { MapPin, ExternalLink, Trophy } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import InstagramIcon from "@/components/InstagramIcon";
@@ -12,39 +12,20 @@ const NON_HEWS_IDS = new Set(["lucky-honeybee", "the-alps", "hybrid", "the-cliff
 
 const steps = [
   {
-    title: "Pick up your card",
-    text: "Visit any participating business to pick up your bingo card. Each square belongs to a local store.",
+    title: "Picked up a card",
+    text: "Players picked up a Bingo card at one of the 20 participating neighborhood businesses.",
   },
   {
-    title: "Shop to earn stickers",
-    text: "Make any purchase at each store between 11/27–11/29 to earn the sticker for that square.",
+    title: "Shopped the neighborhood",
+    text: "Over November 27–29, players explored The Heights and collected stickers with their purchases.",
   },
   {
-    title: "Collect 5+ stickers",
-    text: "After you collect 5 stickers, your bingo card turns into a raffle entry. More stickers = more entries.",
-  },
-  {
-    title: "Drop off & win",
-    text: "Drop off your card by 11/29 at any participating location to be entered to win 1 of 3 prizes!",
+    title: "Entered the raffle",
+    text: "Players with five or more stickers turned in their cards for raffle entries, with more stickers earning more entries.",
   },
 ];
 
-const entryChart: [number, number][] = [
-  [5, 1],
-  [6, 2],
-  [7, 3],
-  [8, 4],
-  [9, 5],
-  [10, 6],
-  [11, 7],
-  [12, 8],
-  [13, 9],
-  [14, 10],
-  [15, 11],
-  [16, 12],
-  [17, 13],
-  [18, 14],
-];
+const winners = ["Rachel F.", "Andrew H.", "Michelle K.", "Edania M.", "Doug M."];
 
 const Bingo = () => {
   return (
@@ -61,18 +42,19 @@ const Bingo = () => {
               transition={{ duration: 0.6 }}
             >
               <span className="font-body text-sm font-semibold tracking-widest uppercase text-primary mb-4 block">
-                Fri. 11/27 – Sun. 11/29
+                November 27–29, 2026 · Event recap
               </span>
               <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground leading-tight mb-6">
-                Shop Small. Win Big.
+                2026 Shop the Heights Bingo Recap
               </h1>
               <p className="font-body text-lg text-muted-foreground leading-relaxed mb-6">
-                Explore The Heights, support your favorite local businesses, and discover a few new
-                ones. Pick up a BINGO card at any participating business, collect stickers as you
-                shop, and earn raffle entries for prizes.
+                Over Thanksgiving weekend, 20 Heights businesses teamed up for a neighborhood-wide
+                game of Bingo. Thanks to everyone who grabbed a card, stopped into a shop, or
+                discovered a new favorite along the way. The game has wrapped, and you can still
+                use the map below to explore the 1.3-mile route.
               </p>
               <p className="font-body text-muted-foreground leading-relaxed">
-                Every purchase is a vote for the neighborhood you want to live in.
+                Thank you for showing up for the independent businesses that make The Heights feel like home.
               </p>
               <div className="mt-8 flex items-center gap-4">
                 <img
@@ -123,14 +105,14 @@ const Bingo = () => {
             className="text-center mb-16"
           >
             <span className="font-body text-sm font-semibold tracking-widest uppercase text-primary mb-4 block">
-              How To Play
+              How it worked
             </span>
             <h2 className="font-heading text-3xl md:text-5xl font-bold text-foreground">
-              Four steps to prizes
+              A weekend of shopping local
             </h2>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {steps.map((step, i) => (
               <motion.div
                 key={step.title}
@@ -151,100 +133,26 @@ const Bingo = () => {
         </div>
       </section>
 
-      {/* Entries chart + Instagram bonus */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto items-start">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="font-heading text-3xl font-bold text-foreground mb-4">
-                More stickers, more entries
-              </h2>
-              <p className="font-body text-muted-foreground leading-relaxed mb-8">
-                You must collect at least 5 stickers to be eligible for prizes. Every additional
-                sticker earns you another raffle entry — and a full card is worth 25 entries.
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {[entryChart.slice(0, 7), entryChart.slice(7)].map((column, colIndex) => (
-                  <div key={colIndex} className="flex flex-col gap-2">
-                    {column.map(([stickers, entries]) => (
-                      <div
-                        key={stickers}
-                        className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-2"
-                      >
-                        <span className="font-body text-sm font-semibold text-foreground">
-                          {stickers} stickers
-                        </span>
-                        <span className="font-body text-sm text-primary font-semibold">
-                          {entries} {entries === 1 ? "entry" : "entries"}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                ))}
-                <div className="col-span-2 flex items-center justify-between rounded-lg bg-gradient-to-r from-primary via-primary to-accent px-4 py-3 shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--primary)_60%,transparent)] ring-1 ring-accent/40">
-                  <span className="font-body text-base font-bold text-primary-foreground flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-accent" />
-                    Whole card
-                  </span>
-                  <span className="font-body text-base font-extrabold text-primary-foreground flex items-center gap-2">
-                    25 entries
-                    <Sparkles className="w-4 h-4 text-accent" />
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.15 }}
-              className="bg-card rounded-2xl border border-border p-8"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <InstagramIcon className="w-6 h-6 text-primary" />
-                <h3 className="font-heading text-2xl font-bold text-foreground">Bonus entries</h3>
-              </div>
-              <p className="font-body text-muted-foreground leading-relaxed mb-6">
-                Post about your bingo run on Instagram and tag us for bonus entries:
-              </p>
-              <div className="flex flex-wrap gap-2 mb-8">
-                <span className="font-body text-sm font-semibold bg-primary/10 text-primary rounded-full px-4 py-1.5">
-                  #ShopTheHeightsBINGO
-                </span>
-                <a
-                  href="https://www.instagram.com/shoptheheightsjc"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-body text-sm font-semibold bg-primary/10 text-primary rounded-full px-4 py-1.5 hover:bg-primary/20 transition-colors"
-                >
-                  @ShopTheHeightsJC
-                </a>
-                <a
-                  href="https://www.instagram.com/hewsofjc"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-body text-sm font-semibold bg-primary/10 text-primary rounded-full px-4 py-1.5 hover:bg-primary/20 transition-colors"
-                >
-                  @HEWSofJC
-                </a>
-              </div>
-              <div className="border-t border-border pt-6">
-                <p className="font-body text-sm font-semibold text-foreground uppercase tracking-wide mb-2">
-                  Drop finished cards
-                </p>
-                <p className="font-body text-muted-foreground leading-relaxed">
-                  at any shop listed below by 11/29. Don't forget to fill in your name, email,
-                  phone, and Instagram on the back of your card — contact info is required to be
-                  eligible to win.
-                </p>
-              </div>
-            </motion.div>
-          </div>
+      {/* Winners */}
+      <section className="py-20 bg-background" aria-labelledby="bingo-winners-heading">
+        <div className="container mx-auto px-4 max-w-5xl text-center">
+          <Trophy className="w-8 h-8 text-primary mx-auto mb-4" aria-hidden="true" />
+          <h2 id="bingo-winners-heading" className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+            Congratulations to our winners!
+          </h2>
+          <p className="font-body text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
+            A big congratulations to our 2026 Bingo raffle winners, and a heartfelt thank-you to
+            everyone who played. Every stop helped put our neighborhood businesses in the spotlight.
+          </p>
+          <ul className="flex flex-wrap justify-center gap-x-10 gap-y-4 mb-8">
+            {winners.map((name) => (
+              <li key={name} className="font-heading text-xl font-bold text-primary">{name}</li>
+            ))}
+          </ul>
+          <p className="font-body text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            And to all 20 participating businesses: thank you for welcoming neighbors, sharing your
+            spaces, and making this weekend possible. Keep exploring their shops below.
+          </p>
         </div>
       </section>
 
@@ -277,8 +185,8 @@ const Bingo = () => {
               20 Neighborhood Favorites
             </h2>
             <p className="font-body text-muted-foreground mt-4 max-w-xl mx-auto">
-              Pick up your card at any of these shops, and drop it off at any of them when you're
-              done (by 11/29).
+              These shops made Bingo weekend possible. Visit an old favorite or discover a new one
+              — there’s plenty to explore long after the game.
             </p>
           </motion.div>
 
@@ -363,7 +271,7 @@ const Bingo = () => {
         <div className="container mx-auto px-4 text-center max-w-2xl">
           <p className="font-body text-lg text-muted-foreground leading-relaxed">
             Local shops keep our neighborhood walkable, welcoming, and uniquely ours. Thanks for
-            playing — and for shopping The Heights.
+            being part of 2026 Shop The Heights Bingo — and for continuing to shop The Heights.
           </p>
         </div>
       </section>

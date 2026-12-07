@@ -68,7 +68,7 @@ const popupHtml = (s: BingoBusiness) => {
 const BingoMap = ({
   businesses,
   heading = "Plan your route.",
-  intro = "20 local businesses. One 1.3-mile stroll. Grab a friend, walk off that Thanksgiving feast, and shop your way through The Heights. Tap a pin for the address and a link to their site.",
+  intro = "20 local businesses. One 1.3-mile stroll. The game has wrapped, but the neighborhood is still yours to explore. Grab a friend and visit the shops that made Bingo weekend possible.",
   ariaLabel = "Map of Shop The Heights Bingo participating businesses in Jersey City Heights",
 }: {
   businesses: BingoBusiness[];

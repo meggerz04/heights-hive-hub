@@ -3,12 +3,12 @@ import Bingo from "@/pages/Bingo";
 import { seoHead } from "@/lib/seo";
 
 const description =
-  "Shop local in Jersey City Heights from November 27–29, collect stickers from 20 participating businesses, and turn your bingo card into raffle entries to win prizes.";
+  "Celebrate 2026 Shop The Heights Bingo: meet the raffle winners, thank 20 participating Jersey City Heights businesses, and explore the 1.3-mile neighborhood route.";
 
 export const Route = createFileRoute("/bingo")({
   head: () =>
     seoHead({
-      title: "Shop The Heights Bingo — Nov 27–29 | Shop The Heights",
+      title: "2026 Bingo Recap | Shop The Heights",
       description,
       path: "/bingo",
       image: "/og-bingo.png",
@@ -19,7 +19,6 @@ export const Route = createFileRoute("/bingo")({
         description,
         startDate: "2026-11-27",
         endDate: "2026-11-29",
-        eventStatus: "https://schema.org/EventScheduled",
         location: {
           "@type": "Place",
           name: "Jersey City Heights",
