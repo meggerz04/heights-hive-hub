@@ -34,15 +34,15 @@ const BingoPromoSection = () => {
             className="order-1 md:order-2"
           >
             <span className="font-body text-sm font-semibold tracking-widest uppercase text-primary mb-4 block">
-              Fri. 11/27 – Sun. 11/29
+              November 27–29, 2026 · Event recap
             </span>
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground leading-tight mb-6">
-              Shop The Heights Bingo is back
+              2026 Shop the Heights Bingo Recap
             </h2>
             <p className="font-body text-lg text-muted-foreground leading-relaxed mb-4">
-              Shop at 20 neighborhood favorites, collect stickers with every purchase, and turn your
-              card into raffle entries for prizes — all while supporting the businesses that make
-              The Heights home.
+              Over Thanksgiving weekend, 20 Heights businesses teamed up for a neighborhood-wide
+              game of Bingo. Thanks to everyone who played, stopped into a shop, or discovered a
+              new favorite. The game has wrapped, but you can still explore the 1.3-mile route.
             </p>
             <p className="font-body text-muted-foreground leading-relaxed mb-8">
               Presented by the Heights Entrepreneurial Women's Society.
@@ -51,7 +51,7 @@ const BingoPromoSection = () => {
               to="/bingo"
               className="inline-flex items-center gap-3 bg-primary text-primary-foreground font-body font-semibold px-8 py-4 rounded-full hover:scale-105 transition-all"
             >
-              How to Play
+              Read the Recap
               <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
