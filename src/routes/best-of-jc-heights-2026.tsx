@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Award, ArrowDown, ArrowUpRight, Globe, Heart, MapPin, Maximize2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -71,6 +73,11 @@ function WinnerCard({ winner }: { winner: HeightsWinner }) {
 }
 
 function HeightsAwardsPage() {
+  const communityRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: communityRef, offset: ["start end", "end start"] });
+  const upperCirclesY = useTransform(scrollYProgress, [0, 1], [36, -36]);
+  const lowerCirclesY = useTransform(scrollYProgress, [0, 1], [-28, 28]);
   const neighborhoodWinners = heightsWinners2026.filter((winner) => !winner.comingSoon);
   const comingSoon = heightsWinners2026.filter((winner) => winner.comingSoon);
   return (
@@ -110,11 +117,11 @@ function HeightsAwardsPage() {
           </div>
         </section>
 
-        <section aria-label="The culture of The Heights" className="community-spotlight relative isolate overflow-hidden py-16 md:py-20">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-44 h-96 w-96 rounded-full border border-primary-foreground/10" />
-          <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-28 h-64 w-64 rounded-full border border-primary-foreground/10" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-56 -right-28 h-[28rem] w-[28rem] rounded-full border border-secondary/25" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-12 h-80 w-80 rounded-full border border-secondary/20" />
+        <section ref={communityRef} aria-label="The culture of The Heights" className="community-spotlight relative isolate overflow-hidden py-16 md:py-20">
+          <motion.div aria-hidden="true" data-testid="community-upper-circle" style={{ y: reducedMotion ? 0 : upperCirclesY }} className="pointer-events-none absolute -left-40 -top-44 h-96 w-96 rounded-full border border-primary-foreground/10" />
+          <motion.div aria-hidden="true" style={{ y: reducedMotion ? 0 : upperCirclesY }} className="pointer-events-none absolute -left-24 -top-28 h-64 w-64 rounded-full border border-primary-foreground/10" />
+          <motion.div aria-hidden="true" style={{ y: reducedMotion ? 0 : lowerCirclesY }} className="pointer-events-none absolute -bottom-56 -right-28 h-[28rem] w-[28rem] rounded-full border border-secondary/25" />
+          <motion.div aria-hidden="true" style={{ y: reducedMotion ? 0 : lowerCirclesY }} className="pointer-events-none absolute -bottom-40 -right-12 h-80 w-80 rounded-full border border-secondary/20" />
           <div className="relative mx-auto max-w-3xl px-6 text-center">
             <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-primary-foreground/20 bg-primary-foreground/10"><Heart className="h-6 w-6 text-primary-foreground" aria-hidden="true" /></div>
             <p className="font-heading text-2xl font-semibold leading-relaxed text-primary-foreground md:text-3xl">So much of the culture of The Heights is built in its small businesses.</p>
