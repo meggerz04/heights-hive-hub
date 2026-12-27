@@ -6,5 +6,5 @@
 # Heights awards page
 - [x] Create the celebration page with supplied badge and map.
 - [x] Add 28 neighborhood winner cards and three coming-soon cards using researched contact details.
-- [ ] Await owner confirmation of Between Two Slices' street number (sources conflict), Madame Meats' street number, and Sushi Makoto's Instagram handle. These are visibly marked as unconfirmed, not guessed.
+- [x] Replace researched details with the owner's confirmed list, add award categories, and distinguish planned Heights locations from Baking Mama's current Hoboken shop.
 - [x] Check desktop/mobile presentation, larger-map controls, metadata, and status tests.

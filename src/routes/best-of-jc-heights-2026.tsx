@@ -43,13 +43,17 @@ function WinnerCard({ winner }: { winner: HeightsWinner }) {
         <span className="font-body text-xs font-semibold tracking-wide uppercase">Best of {winner.hobokenWinner ? "Hoboken" : "Jersey City"} · 2026</span>
       </div>
       <h3 className="font-heading text-xl font-semibold leading-snug text-foreground">{winner.name}</h3>
+      <ul className="mt-3 space-y-1 font-body text-sm font-semibold leading-relaxed text-primary" aria-label={`${winner.name} award categories`}>
+        {winner.awards.map((award) => <li key={award}>{award}</li>)}
+      </ul>
       {winner.comingSoon && <span className="mt-3 self-start rounded-full bg-primary/10 px-3 py-1 font-body text-xs font-bold text-primary">Coming soon</span>}
       <div className="mt-4 flex items-start gap-2 font-body text-sm leading-relaxed text-muted-foreground">
         <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
         <div>
-          {winner.addressPending ? <p>{winner.address}</p> : <a className="underline decoration-border underline-offset-4 hover:text-primary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${winner.name}, ${winner.address}, Jersey City, NJ`)}`} target="_blank" rel="noopener noreferrer">{winner.address}<span className="sr-only"> (opens in a new tab)</span></a>}
+          {winner.locationOnly ? <p>{winner.address}</p> : <a className="underline decoration-border underline-offset-4 hover:text-primary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${winner.name}, ${winner.address}, Jersey City, NJ`)}`} target="_blank" rel="noopener noreferrer">{winner.address}<span className="sr-only"> (opens in a new tab)</span></a>}
           <p className="text-xs">Jersey City Heights, NJ</p>
-          {winner.addressPending && <p className="mt-1 text-xs italic">Street number to be confirmed.</p>}
+          {winner.comingSoon && <p className="mt-1 text-xs italic">Planned Heights location.</p>}
+          {winner.currentAddress && <p className="mt-2 text-xs">Current location: {winner.currentAddress}</p>}
         </div>
       </div>
       <div className="mt-auto pt-6">

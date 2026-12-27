@@ -1,47 +1,45 @@
 export type HeightsWinner = {
   name: string;
   address: string;
-  instagram?: string;
+  instagram: string;
+  awards: string[];
   comingSoon?: boolean;
   hobokenWinner?: boolean;
-  addressPending?: boolean;
+  locationOnly?: boolean;
+  currentAddress?: string;
 };
 
-// Lineup transcribed from the owner's 2026 neighborhood map. Contact details
-// checked against business websites, public listings, and the site's Bingo list.
-// Unconfirmed contact details remain visibly marked, never guessed.
+// Business details and award categories supplied and confirmed by the owner.
 export const heightsWinners2026: HeightsWinner[] = [
-  { name: "Àbáké Books & Cafe", address: "2 Webster Avenue", instagram: "abake.cafe" },
-  { name: "Alessio’s", address: "99 Franklin Street", instagram: "alessios_cafe" },
-  { name: "Andrea Salumeria", address: "247 Central Avenue, #A", instagram: "andreas_247central" },
-  { name: "Atacama Clay Studio", address: "273 New York Avenue, Studio #1", instagram: "atacamaclay" },
-  { name: "Baddie Tattoos", address: "195 New York Avenue, Basement Studio", instagram: "baddie.tatttoos" },
-  { name: "Busy Bee Organics", address: "451 Palisade Avenue", instagram: "busybeeorganics" },
-  { name: "Busy Bees of Palisade", address: "423 Palisade Avenue", instagram: "busybeesofpalisade" },
-  { name: "Corto", address: "507 Palisade Avenue", instagram: "corto_jc" },
-  { name: "Dulce De Leche Bakery", address: "376 Central Avenue", instagram: "dulcedelechebakery" },
-  { name: "Erin Kumpf Acupuncture & Herbs", address: "7 Hutton Street", instagram: "erinkumpfacupunctureherbs" },
-  { name: "Hudson City Kids", address: "474 Central Avenue", instagram: "hudsoncitykids" },
-  { name: "Jane’s Matcha", address: "93 Franklin Street", instagram: "janesmatcha" },
-  { name: "Kathleen Skincare", address: "523 Palisade Avenue", instagram: "kathleenskincare" },
-  { name: "La Bodega Dominican Kitchen", address: "407 Palisade Avenue", instagram: "labodegajc" },
-  { name: "Lucky Honeybee", address: "487 Palisade Avenue, Lower Level", instagram: "theluckyhoneybee" },
-  { name: "Made of Leaves", address: "195 New York Avenue", instagram: "madeofleaves" },
-  { name: "Marty’s", address: "488 Central Avenue", instagram: "martysnj" },
-  { name: "Riverview Farmers Market", address: "Riverview-Fisk Park, 498 Palisade Avenue", instagram: "riverviewfarmersmarket" },
-  { name: "Riverview Wine & Spirits", address: "43 Bowers Street", instagram: "riverviewwinejc" },
-  { name: "Ruff to Fluff Bar", address: "580 Palisade Avenue", instagram: "ruff_tofluffbar" },
-  { name: "Sol Spirit Yoga & Wellness", address: "523 Palisade Avenue", instagram: "solspiritstudios" },
-  { name: "Spark Place", address: "411 Palisade Avenue, 1st Floor", instagram: "sparkplacejc" },
-  { name: "Sure Things", address: "561 Palisade Avenue", instagram: "surethingsfintage" },
-  { name: "Sushi Makoto", address: "365 Palisade Avenue" },
-  { name: "The Alps", address: "351 Palisade Avenue", instagram: "thealpsjc" },
-  { name: "The Cliff", address: "38 Congress Street", instagram: "thecliffjc" },
-  { name: "Tom+Henry Barbershop", address: "590 Palisade Avenue", instagram: "tomhenrybarbershop" },
-  { name: "Veloce Specialty Sandwiches", address: "457 Baldwin Avenue", instagram: "velocesandwiches" },
-  // Between Two Slices' official site lists 485 Central; reporting lists 465.
-  // Keep the street only until the owner confirms the storefront number.
-  { name: "Between Two Slices", address: "Central Avenue", instagram: "betweentwoslicesjc", comingSoon: true, addressPending: true },
-  { name: "Madame Meats", address: "Near Summit Avenue & Bowers Street", instagram: "madame_meats", comingSoon: true, addressPending: true },
-  { name: "Baking Mama", address: "333 Palisade Avenue", instagram: "iambakingmama", comingSoon: true, hobokenWinner: true },
+  {"name": "Àbáké Books & Cafe", "address": "2 Webster Ave", "instagram": "abake.cafe", "awards": ["Best Work From Home Spot"]},
+  {"name": "Alessio’s", "address": "99 Franklin St", "instagram": "alessios_cafe", "awards": ["Best New Food Spot"]},
+  {"name": "Andrea Salumeria", "address": "247 Central Ave", "instagram": "andreas_247central", "awards": ["Best Mutz"]},
+  {"name": "Atacama Clay Studio", "address": "273 New York Ave, Studio #1", "instagram": "atacamaclaystudio", "awards": ["Best DIY Experience"]},
+  {"name": "Baddie Tattoos", "address": "195 New York Ave", "instagram": "baddie.tattoos", "awards": ["Best Hidden Gem"]},
+  {"name": "Busy Bee Organics", "address": "451 Palisade Ave", "instagram": "busybeeorganics", "awards": ["Best Gluten-Free Menu", "Best Health Food Spot", "Best Vegan/Vegetarian Menu"]},
+  {"name": "Busy Bees of Palisade", "address": "423 Palisade Ave", "instagram": "busybeesofpalisade", "awards": ["Best Daycare"]},
+  {"name": "Corto", "address": "507 Palisade Ave", "instagram": "corto_jc", "awards": ["Best BYOB Spot", "Best Date Night Spot", "Best Restaurant"]},
+  {"name": "Dulce De Leche Bakery", "address": "376 Central Ave", "instagram": "dulcedelechebakery", "awards": ["Best Bakery"]},
+  {"name": "Erin Kumpf Acupuncture & Herbs", "address": "7 Hutton St", "instagram": "erinkumpfacupunctureherbs", "awards": ["Best Acupuncture Practice"]},
+  {"name": "Hudson City Kids", "address": "474 Central Ave", "instagram": "hudsoncitykids", "awards": ["Best Kids’ Boutique"]},
+  {"name": "Jane’s Matcha", "address": "93 Franklin St", "instagram": "janesmatcha", "awards": ["Best Breakout Business 2026", "Best Matcha"]},
+  {"name": "Kathleen Skincare", "address": "523 Palisade Ave", "instagram": "kathleenskincare", "awards": ["Best Facial"]},
+  {"name": "La Bodega Dominican Kitchen", "address": "407 Palisade Ave", "instagram": "labodegajc", "awards": ["Best Lunch Spot", "Best New Dinner Spot"]},
+  {"name": "Lucky Honeybee", "address": "487 Palisade Ave, lower level", "instagram": "theluckyhoneybee", "awards": ["Best Sustainable Business"]},
+  {"name": "Made of Leaves", "address": "195 New York Ave", "instagram": "madeofleaves", "awards": ["Best Floral + Plant"]},
+  {"name": "Marty’s", "address": "488 Central Ave", "instagram": "martysnj", "awards": ["Best Burger"]},
+  {"name": "Riverview Farmers Market", "address": "Riverview–Fisk Park, 498 Palisade Ave", "instagram": "riverviewfarmersmarket", "awards": ["Best Community Event", "Best Noteworthy Non-Profit"]},
+  {"name": "Riverview Wine & Spirits", "address": "43 Bowers St", "instagram": "riverviewwinejc", "awards": ["Best Liquor/Beer Store"]},
+  {"name": "Ruff to Fluff Bar", "address": "580 Palisade Ave", "instagram": "ruff_tofluffbar", "awards": ["Best Pet Groomer"]},
+  {"name": "Sol Spirit Yoga & Wellness", "address": "523 Palisade Ave", "instagram": "solspiritstudios", "awards": ["Best Yoga Studio"]},
+  {"name": "Spark Place", "address": "411 Palisade Ave, 1st floor", "instagram": "sparkplacejc", "awards": ["Best Kids’ Activity", "Best New Business"]},
+  {"name": "Sure Things", "address": "561 Palisade Ave", "instagram": "surethings__", "awards": ["Best Home Decor"]},
+  {"name": "Sushi Makoto", "address": "365 Palisade Ave", "instagram": "sushimakoto365", "awards": ["Best Sushi"]},
+  {"name": "The Alps", "address": "351 Palisade Ave", "instagram": "thealpsjc", "awards": ["Best Bar", "Best Espresso Martini", "Best Wine Bar"]},
+  {"name": "The Cliff", "address": "38 Congress St", "instagram": "thecliffjc", "awards": ["Best Brunch"]},
+  {"name": "Tom+Henry Barbershop", "address": "590 Palisade Ave", "instagram": "tomhenrybarbershop", "awards": ["Best Barbershop"]},
+  {"name": "Veloce Specialty Sandwiches", "address": "457 Baldwin Ave", "instagram": "velocesandwiches", "awards": ["Best Hangover Food"]},
+  {"name": "Between Two Slices", "address": "465 Central Ave", "instagram": "betweentwoslicesjc", "awards": ["Best Breakfast Sandwich"], "comingSoon": true},
+  {"name": "Madame Meats", "address": "Near Summit Ave & Bowers St", "instagram": "madame_meats", "awards": ["Best Farmers Market Vendor"], "comingSoon": true, "locationOnly": true},
+  {"name": "Baking Mama", "address": "333 Palisade Ave", "currentAddress": "88 Hudson St, Hoboken", "instagram": "iambakingmama", "awards": ["Best Cookie", "Best Gluten-Free Sweet Treat"], "comingSoon": true, "hobokenWinner": true},
 ];
