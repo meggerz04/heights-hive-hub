@@ -13,33 +13,78 @@ import winnersMap from "@/assets/heights-winners-map-2026.png.asset.json";
 
 const path = "/best-of-jc-heights-2026";
 const description = "Celebrate 28 Jersey City Heights winners of the 2026 Best of Jersey City awards, plus three coming soon. Explore the neighborhood map and discover your next local favorite.";
+const pageUrl = `${SITE_URL}${path}`;
+const winnerId = (winner: HeightsWinner) => `winner-${winner.instagram}`;
 
 export const Route = createFileRoute("/best-of-jc-heights-2026")({
-  head: () => seoHead({
+  head: () => {
+    const head = seoHead({
     title: "Best of Jersey City Heights 2026 | Shop The Heights",
     description,
     path,
     image: `${SITE_URL}${winnersMap.url}`,
     jsonLd: {
       "@context": "https://schema.org",
+      "@graph": [{
       "@type": "CollectionPage",
+      "@id": `${pageUrl}#page`,
       name: "Best of Jersey City Heights 2026",
       description,
-      url: `${SITE_URL}${path}`,
+      url: pageUrl,
+      inLanguage: "en-US",
+      image: `${SITE_URL}${winnersMap.url}`,
+      publisher: { "@type": "Organization", name: "Shop The Heights", url: SITE_URL },
+      spatialCoverage: { "@type": "Place", name: "Jersey City Heights, New Jersey" },
+      citation: "https://www.hobokengirl.com/best-of-hoboken-jersey-city-2026-winners/",
+      breadcrumb: { "@id": `${pageUrl}#breadcrumbs` },
       mainEntity: {
         "@type": "ItemList",
+        numberOfItems: heightsWinners2026.length,
+        itemListOrder: "https://schema.org/ItemListUnordered",
         itemListElement: heightsWinners2026.map((winner, index) => ({
           "@type": "ListItem", position: index + 1, name: winner.name,
+          url: `${pageUrl}#${winnerId(winner)}`,
+          item: {
+            "@type": "Organization",
+            "@id": `${pageUrl}#${winnerId(winner)}`,
+            name: winner.name,
+            ...(winner.website ? { url: winner.website } : {}),
+            sameAs: [`https://www.instagram.com/${winner.instagram}/`],
+            award: winner.awards.map((award) => `${award} — The Hoboken Girl, Best of ${winner.hobokenWinner ? "Hoboken" : "Jersey City"} 2026`),
+            ...(winner.comingSoon ? {
+              description: `Coming soon to Jersey City Heights. Planned location: ${winner.address}.${winner.currentAddress ? ` Current location: ${winner.currentAddress}.` : ""}`,
+            } : {
+              address: { "@type": "PostalAddress", streetAddress: winner.address, addressLocality: "Jersey City", addressRegion: "NJ", addressCountry: "US" },
+            }),
+          },
         })),
       },
+      }, {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumbs`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Shop The Heights", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Best of Jersey City Heights 2026", item: pageUrl },
+        ],
+      }],
     },
-  }),
+    });
+    return {
+      ...head,
+      meta: [
+        ...head.meta.filter((meta) => !("property" in meta && meta.property && ["og:image:width", "og:image:height"].includes(meta.property))),
+        { property: "og:image:width", content: "1620" },
+        { property: "og:image:height", content: "675" },
+        { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      ],
+    };
+  },
   component: HeightsAwardsPage,
 });
 
 function WinnerCard({ winner }: { winner: HeightsWinner }) {
   return (
-    <article className={`grid h-full overflow-hidden rounded-2xl border bg-background sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ${winner.comingSoon ? "border-dashed border-primary/60" : "border-border"}`}>
+    <article id={winnerId(winner)} className={`grid h-full scroll-mt-24 overflow-hidden rounded-2xl border bg-background sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ${winner.comingSoon ? "border-dashed border-primary/60" : "border-border"}`}>
       <div className="min-w-0 border-b border-primary/15 bg-primary/10 p-6 sm:border-r sm:border-b-0">
         <Award className="mb-4 h-8 w-8 text-primary" aria-hidden="true" />
         <p className="mb-4 font-body text-[10px] font-bold uppercase tracking-widest text-primary">Best of {winner.hobokenWinner ? "Hoboken" : "Jersey City"} · 2026</p>

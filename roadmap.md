@@ -14,3 +14,10 @@
 - [x] Add researched website links for 30 businesses.
 - [x] Owner confirmed La Bodega has no website; keep only its Instagram link.
 - [x] Check updated desktop and phone layouts and all 30 website destinations.
+
+# Awards page search discovery
+- [x] Audit published and preview content, crawl permissions, and existing sitemap inclusion.
+- [x] Enrich search-readable award details and attribution while distinguishing planned storefronts.
+- [x] Add a public AI-reader guide and accurate social-image dimensions.
+- [x] Verify server-rendered metadata, business details, and homepage discovery link with JavaScript disabled; existing tests pass.
+- [ ] Publishing is required: the current live awards URL returns 404.
