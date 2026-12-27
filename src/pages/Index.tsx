@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import BingoPromoSection from "@/components/BingoPromoSection";
+import HeightsAwardsPromoSection from "@/components/HeightsAwardsPromoSection";
 import OpenShopSection from "@/components/OpenShopSection";
 import OpenShopFrontDoorSection from "@/components/OpenShopFrontDoorSection";
 import CTABanner from "@/components/CTABanner";
@@ -11,7 +11,7 @@ const Index = () => {
     <div className="min-h-screen">
       <Navbar />
       <HeroSection />
-      <BingoPromoSection />
+      <HeightsAwardsPromoSection />
       <OpenShopSection />
       <OpenShopFrontDoorSection />
       <CTABanner />
