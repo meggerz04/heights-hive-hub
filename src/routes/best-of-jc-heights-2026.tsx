@@ -86,14 +86,14 @@ function HeightsAwardsPage() {
       <main className="pt-16">
         <section className="border-b border-border bg-primary/5 py-16 md:py-24">
           <div className="container mx-auto max-w-6xl px-5">
-            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_220px]">
+            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_288px] lg:grid-cols-[minmax(0,1fr)_320px]">
               <div>
                 <p className="mb-5 font-body text-sm font-bold uppercase tracking-widest text-primary">Community voted. Heights celebrated.</p>
                 <h1 className="max-w-3xl font-heading text-4xl font-bold leading-tight text-foreground md:text-6xl">The best of 2026.<br /><span className="text-primary">Right here in The Heights.</span></h1>
                 <p className="mt-6 max-w-2xl font-body text-lg leading-relaxed text-muted-foreground">Congratulations to the 28 Heights winners in The Hoboken Girl’s 2026 Best of Jersey City! Find your favorites, pick a new spot to visit, and stop in to say congrats.</p>
                 <a href="#winners-map" className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 font-body font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Explore the neighborhood <ArrowDown className="h-4 w-4" aria-hidden="true" /></a>
               </div>
-              <div className="mx-auto h-44 w-44 overflow-hidden rounded-full md:h-56 md:w-56">
+              <div className="mx-auto h-60 w-60 overflow-hidden rounded-full md:h-72 md:w-72 lg:h-80 lg:w-80">
                 <img src={winnerBadge.url} width={496} height={650} fetchPriority="high" alt="The Jersey City Girl Best of Jersey City Winner 2026 badge" className="h-full w-full object-cover object-center" />
               </div>
             </div>
