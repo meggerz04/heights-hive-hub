@@ -110,8 +110,17 @@ function HeightsAwardsPage() {
           </div>
         </section>
 
-        <section className="bg-primary/5 py-12">
-          <div className="mx-auto max-w-3xl px-5 text-center"><Heart className="mx-auto mb-4 h-6 w-6 text-primary" aria-hidden="true" /><p className="font-heading text-xl leading-relaxed text-foreground md:text-2xl">So much of the culture of The Heights is built in its small businesses.</p><p className="mt-4 font-body leading-relaxed text-muted-foreground">It’s where we run into neighbors, make friends, and build the little routines that make this neighborhood ours. We’re lucky to call The Heights home, and we’re proud to celebrate the people who make it feel that way.</p></div>
+        <section aria-label="The culture of The Heights" className="community-spotlight relative isolate overflow-hidden py-16 md:py-20">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-44 h-96 w-96 rounded-full border border-primary-foreground/10" />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-28 h-64 w-64 rounded-full border border-primary-foreground/10" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-56 -right-28 h-[28rem] w-[28rem] rounded-full border border-secondary/25" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-12 h-80 w-80 rounded-full border border-secondary/20" />
+          <div className="relative mx-auto max-w-3xl px-6 text-center">
+            <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-primary-foreground/20 bg-primary-foreground/10"><Heart className="h-6 w-6 text-primary-foreground" aria-hidden="true" /></div>
+            <p className="font-heading text-2xl font-semibold leading-relaxed text-primary-foreground md:text-3xl">So much of the culture of The Heights is built in its small businesses.</p>
+            <div aria-hidden="true" className="mx-auto my-6 h-0.5 w-12 rounded-full bg-secondary" />
+            <p className="font-body text-base leading-relaxed text-primary-foreground/90 md:text-lg">It’s where we run into neighbors, make friends, and build the little routines that make this neighborhood ours. We’re lucky to call The Heights home, and we’re proud to celebrate the people who make it feel that way.</p>
+          </div>
         </section>
 
         <section aria-labelledby="winners-title" className="py-16 md:py-20">
