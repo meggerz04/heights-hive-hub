@@ -1,0 +1,130 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Award, ArrowDown, Heart, MapPin, Maximize2 } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import InstagramIcon from "@/components/InstagramIcon";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { heightsWinners2026, type HeightsWinner } from "@/data/heightsWinners2026";
+import { seoHead, SITE_URL } from "@/lib/seo";
+import winnerBadge from "@/assets/best-of-jersey-city-2026-winner.png.asset.json";
+import winnersMap from "@/assets/heights-winners-map-2026.png.asset.json";
+
+const path = "/best-of-jc-heights-2026";
+const description = "Celebrate 28 Jersey City Heights winners of the 2026 Best of Jersey City awards, plus three coming soon. Explore the neighborhood map and discover your next local favorite.";
+
+export const Route = createFileRoute("/best-of-jc-heights-2026")({
+  head: () => seoHead({
+    title: "Best of Jersey City Heights 2026 | Shop The Heights",
+    description,
+    path,
+    image: `${SITE_URL}${winnersMap.url}`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Best of Jersey City Heights 2026",
+      description,
+      url: `${SITE_URL}${path}`,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: heightsWinners2026.map((winner, index) => ({
+          "@type": "ListItem", position: index + 1, name: winner.name,
+        })),
+      },
+    },
+  }),
+  component: HeightsAwardsPage,
+});
+
+function WinnerCard({ winner }: { winner: HeightsWinner }) {
+  return (
+    <article className={`flex h-full flex-col rounded-2xl border bg-background p-6 ${winner.comingSoon ? "border-dashed border-primary/60" : "border-border"}`}>
+      <div className="mb-5 flex items-center gap-2 text-primary">
+        <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span className="font-body text-xs font-semibold tracking-wide uppercase">Best of {winner.hobokenWinner ? "Hoboken" : "Jersey City"} · 2026</span>
+      </div>
+      <h3 className="font-heading text-xl font-semibold leading-snug text-foreground">{winner.name}</h3>
+      {winner.comingSoon && <span className="mt-3 self-start rounded-full bg-primary/10 px-3 py-1 font-body text-xs font-bold text-primary">Coming soon</span>}
+      <div className="mt-4 flex items-start gap-2 font-body text-sm leading-relaxed text-muted-foreground">
+        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <div>
+          {winner.addressPending ? <p>{winner.address}</p> : <a className="underline decoration-border underline-offset-4 hover:text-primary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${winner.name}, ${winner.address}, Jersey City, NJ`)}`} target="_blank" rel="noopener noreferrer">{winner.address}<span className="sr-only"> (opens in a new tab)</span></a>}
+          <p className="text-xs">Jersey City Heights, NJ</p>
+          {winner.addressPending && <p className="mt-1 text-xs italic">Street number to be confirmed.</p>}
+        </div>
+      </div>
+      <div className="mt-auto pt-6">
+        {winner.instagram ? <a href={`https://www.instagram.com/${winner.instagram}/`} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center gap-2 font-body text-sm font-semibold text-primary hover:underline underline-offset-4">
+          <InstagramIcon className="h-4 w-4 shrink-0" /><span className="break-all">@{winner.instagram}</span><span className="sr-only"> (opens in a new tab)</span>
+        </a> : <p className="font-body text-xs text-muted-foreground">Instagram handle to be confirmed.</p>}
+      </div>
+    </article>
+  );
+}
+
+function HeightsAwardsPage() {
+  const neighborhoodWinners = heightsWinners2026.filter((winner) => !winner.comingSoon);
+  const comingSoon = heightsWinners2026.filter((winner) => winner.comingSoon);
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main className="pt-16">
+        <section className="border-b border-border bg-primary/5 py-16 md:py-24">
+          <div className="container mx-auto max-w-6xl px-5">
+            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_220px]">
+              <div>
+                <p className="mb-5 font-body text-sm font-bold uppercase tracking-widest text-primary">Community voted. Heights celebrated.</p>
+                <h1 className="max-w-3xl font-heading text-4xl font-bold leading-tight text-foreground md:text-6xl">The best of 2026.<br /><span className="text-primary">Right here in The Heights.</span></h1>
+                <p className="mt-6 max-w-2xl font-body text-lg leading-relaxed text-muted-foreground">Congratulations to the 28 Heights winners in The Hoboken Girl’s 2026 Best of Jersey City! Find your favorites, pick a new spot to visit, and stop in to say congrats.</p>
+                <a href="#winners-map" className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 font-body font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Explore the neighborhood <ArrowDown className="h-4 w-4" aria-hidden="true" /></a>
+              </div>
+              <div className="mx-auto h-44 w-44 overflow-hidden rounded-full md:h-56 md:w-56">
+                <img src={winnerBadge.url} width={496} height={650} fetchPriority="high" alt="The Jersey City Girl Best of Jersey City Winner 2026 badge" className="h-full w-full object-cover object-center" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="winners-map" aria-labelledby="map-title" className="scroll-mt-20 py-14 md:py-20">
+          <div className="container mx-auto max-w-6xl px-5">
+            <div className="mb-7 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+              <div><h2 id="map-title" className="font-heading text-3xl font-bold text-foreground md:text-4xl">Your next walk, mapped.</h2><p className="mt-3 font-body text-muted-foreground">28 neighborhood winners + 3 coming soon. So many reasons to take the long way home.</p></div>
+              <Dialog>
+                <DialogTrigger asChild><button className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/30 px-5 py-2.5 font-body text-sm font-semibold text-primary hover:bg-primary/5"><Maximize2 className="h-4 w-4" aria-hidden="true" />View larger map</button></DialogTrigger>
+                <DialogContent className="w-[96vw] max-w-[1700px] rounded-2xl p-5">
+                  <DialogTitle className="pr-8 font-heading">2026 Heights winners map</DialogTitle>
+                  <DialogDescription className="font-body">Scroll across the map to explore. Dashed outlines mark the three coming-soon businesses.</DialogDescription>
+                  <div className="max-h-[75vh] overflow-auto rounded-xl"><img src={winnersMap.url} width={1620} height={675} alt="Map of the 28 Heights winners and three coming-soon businesses, with labeled neighborhood streets" className="w-full min-w-[1200px] max-w-none" /></div>
+                </DialogContent>
+              </Dialog>
+            </div>
+            <figure><img src={winnersMap.url} width={1620} height={675} loading="lazy" alt="Shop The Heights map of the 2026 neighborhood award winners; dashed labels identify Baking Mama, Madame Meats, and Between Two Slices as coming soon" className="h-auto w-full rounded-2xl border border-primary/20" /><figcaption className="mt-4 flex items-start gap-2 font-body text-sm leading-relaxed text-muted-foreground"><span className="mt-1 inline-block h-3 w-5 shrink-0 rounded-sm border border-dashed border-primary" aria-hidden="true" />Dashed outlines mark three award winners coming soon to The Heights. Baking Mama is a Best of Hoboken winner expanding into the neighborhood.</figcaption></figure>
+          </div>
+        </section>
+
+        <section className="bg-primary/5 py-12">
+          <div className="mx-auto max-w-3xl px-5 text-center"><Heart className="mx-auto mb-4 h-6 w-6 text-primary" aria-hidden="true" /><p className="font-heading text-xl leading-relaxed text-foreground md:text-2xl">So much of the culture of The Heights is built in its small businesses.</p><p className="mt-4 font-body leading-relaxed text-muted-foreground">It’s where we run into neighbors, make friends, and build the little routines that make this neighborhood ours. We’re lucky to call The Heights home, and we’re proud to celebrate the people who make it feel that way.</p></div>
+        </section>
+
+        <section aria-labelledby="winners-title" className="py-16 md:py-20">
+          <div className="container mx-auto max-w-6xl px-5">
+            <p className="mb-3 font-body text-sm font-bold uppercase tracking-widest text-primary">The people & places that make us proud</p>
+            <h2 id="winners-title" className="font-heading text-3xl font-bold text-foreground md:text-4xl">Meet our neighborhood winners.</h2>
+            <p className="mb-9 mt-4 font-body text-muted-foreground">A favorite around every corner. Listed alphabetically, so it’s easy to find yours.</p>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{neighborhoodWinners.map((winner) => <WinnerCard key={winner.name} winner={winner} />)}</div>
+            <div className="mb-8 mt-16"><h2 className="font-heading text-3xl font-bold text-foreground">A little more to look forward to.</h2><p className="mt-4 font-body leading-relaxed text-muted-foreground">Three award winners are putting down roots in The Heights. We can’t wait to welcome them.</p></div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{comingSoon.map((winner) => <WinnerCard key={winner.name} winner={winner} />)}</div>
+          </div>
+        </section>
+
+        <section className="border-t border-border pb-16 pt-10">
+          <div className="mx-auto max-w-3xl px-5 font-body text-sm leading-relaxed text-muted-foreground">
+            <h2 className="mb-3 font-heading text-lg font-semibold text-foreground">A celebration chosen by the community.</h2>
+            <p>The nominees and winners of these awards are determined entirely by Hoboken Girl / Jersey City Girl readers and community members through the nomination and voting process. The Best of Hoboken + Jersey City Awards are not sponsored or paid for by the businesses featured. This is an editorial initiative created to celebrate the local businesses and people who make our communities special.</p>
+            <p className="mt-4">This neighborhood spotlight is curated by Shop The Heights. <a href="https://www.hobokengirl.com/best-of-hoboken-jersey-city-2026-winners/" target="_blank" rel="noopener noreferrer" className="underline decoration-border underline-offset-4 hover:text-primary">View the full 2026 awards list on The Hoboken Girl<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
