@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Award, ArrowDown, Heart, MapPin, Maximize2 } from "lucide-react";
+import { Award, ArrowDown, ArrowUpRight, Globe, Heart, MapPin, Maximize2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import InstagramIcon from "@/components/InstagramIcon";
@@ -37,15 +37,16 @@ export const Route = createFileRoute("/best-of-jc-heights-2026")({
 
 function WinnerCard({ winner }: { winner: HeightsWinner }) {
   return (
-    <article className={`flex h-full flex-col rounded-2xl border bg-background p-6 ${winner.comingSoon ? "border-dashed border-primary/60" : "border-border"}`}>
-      <div className="mb-5 flex items-center gap-2 text-primary">
-        <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span className="font-body text-xs font-semibold tracking-wide uppercase">Best of {winner.hobokenWinner ? "Hoboken" : "Jersey City"} · 2026</span>
+    <article className={`grid h-full overflow-hidden rounded-2xl border bg-background sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ${winner.comingSoon ? "border-dashed border-primary/60" : "border-border"}`}>
+      <div className="min-w-0 border-b border-primary/15 bg-primary/10 p-6 sm:border-r sm:border-b-0">
+        <Award className="mb-4 h-8 w-8 text-primary" aria-hidden="true" />
+        <p className="mb-4 font-body text-[10px] font-bold uppercase tracking-widest text-primary">Best of {winner.hobokenWinner ? "Hoboken" : "Jersey City"} · 2026</p>
+        <ul className="space-y-4 font-heading text-xl font-bold leading-snug text-primary" aria-label={`${winner.name} award categories`}>
+          {winner.awards.map((award) => <li key={award}>{award}</li>)}
+        </ul>
       </div>
+      <div className="flex min-w-0 flex-col p-6">
       <h3 className="font-heading text-xl font-semibold leading-snug text-foreground">{winner.name}</h3>
-      <ul className="mt-3 space-y-1 font-body text-sm font-semibold leading-relaxed text-primary" aria-label={`${winner.name} award categories`}>
-        {winner.awards.map((award) => <li key={award}>{award}</li>)}
-      </ul>
       {winner.comingSoon && <span className="mt-3 self-start rounded-full bg-primary/10 px-3 py-1 font-body text-xs font-bold text-primary">Coming soon</span>}
       <div className="mt-4 flex items-start gap-2 font-body text-sm leading-relaxed text-muted-foreground">
         <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
@@ -56,10 +57,14 @@ function WinnerCard({ winner }: { winner: HeightsWinner }) {
           {winner.currentAddress && <p className="mt-2 text-xs">Current location: {winner.currentAddress}</p>}
         </div>
       </div>
-      <div className="mt-auto pt-6">
+      <div className="mt-auto flex flex-col items-start gap-3 pt-6">
+        {winner.website && <a href={winner.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-body text-sm font-semibold text-primary hover:underline underline-offset-4" aria-label={`Visit ${winner.name} website (opens in a new tab)`}>
+          <Globe className="h-4 w-4 shrink-0" aria-hidden="true" /><span>Visit website</span><ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        </a>}
         {winner.instagram ? <a href={`https://www.instagram.com/${winner.instagram}/`} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center gap-2 font-body text-sm font-semibold text-primary hover:underline underline-offset-4">
           <InstagramIcon className="h-4 w-4 shrink-0" /><span className="break-all">@{winner.instagram}</span><span className="sr-only"> (opens in a new tab)</span>
         </a> : <p className="font-body text-xs text-muted-foreground">Instagram handle to be confirmed.</p>}
+      </div>
       </div>
     </article>
   );
@@ -114,9 +119,9 @@ function HeightsAwardsPage() {
             <p className="mb-3 font-body text-sm font-bold uppercase tracking-widest text-primary">The people & places that make us proud</p>
             <h2 id="winners-title" className="font-heading text-3xl font-bold text-foreground md:text-4xl">Meet our neighborhood winners.</h2>
             <p className="mb-9 mt-4 font-body text-muted-foreground">A favorite around every corner. Listed alphabetically, so it’s easy to find yours.</p>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{neighborhoodWinners.map((winner) => <WinnerCard key={winner.name} winner={winner} />)}</div>
+            <div className="grid gap-5 lg:grid-cols-2">{neighborhoodWinners.map((winner) => <WinnerCard key={winner.name} winner={winner} />)}</div>
             <div className="mb-8 mt-16"><h2 className="font-heading text-3xl font-bold text-foreground">A little more to look forward to.</h2><p className="mt-4 font-body leading-relaxed text-muted-foreground">Three award winners are putting down roots in The Heights. We can’t wait to welcome them.</p></div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{comingSoon.map((winner) => <WinnerCard key={winner.name} winner={winner} />)}</div>
+            <div className="grid gap-5 lg:grid-cols-2">{comingSoon.map((winner) => <WinnerCard key={winner.name} winner={winner} />)}</div>
           </div>
         </section>
 

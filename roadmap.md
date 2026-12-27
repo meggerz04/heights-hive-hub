@@ -8,3 +8,9 @@
 - [x] Add 28 neighborhood winner cards and three coming-soon cards using researched contact details.
 - [x] Replace researched details with the owner's confirmed list, add award categories, and distinguish planned Heights locations from Baking Mama's current Hoboken shop.
 - [x] Check desktop/mobile presentation, larger-map controls, metadata, and status tests.
+
+# Award card refinements
+- [x] Give awards a prominent purple panel on the left, stacked above business details on phones.
+- [x] Add researched website links for 30 businesses.
+- [x] Owner confirmed La Bodega has no website; keep only its Instagram link.
+- [x] Check updated desktop and phone layouts and all 30 website destinations.
