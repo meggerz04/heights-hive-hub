@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BestOfJcHeights2026RouteImport } from './routes/best-of-jc-heights-2026'
 import { Route as BingoRouteImport } from './routes/bingo'
 import { Route as OpenshopIndexRouteImport } from './routes/openshop/index'
 import { Route as OpenshopAppRouteImport } from './routes/openshop/app'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BestOfJcHeights2026Route = BestOfJcHeights2026RouteImport.update({
+  id: '/best-of-jc-heights-2026',
+  path: '/best-of-jc-heights-2026',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BingoRoute = BingoRouteImport.update({
@@ -56,6 +62,7 @@ const VendorpathAppRoute = VendorpathAppRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/best-of-jc-heights-2026': typeof BestOfJcHeights2026Route
   '/bingo': typeof BingoRoute
   '/openshop/app': typeof OpenshopAppRoute
   '/vendorpath/app': typeof VendorpathAppRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/best-of-jc-heights-2026': typeof BestOfJcHeights2026Route
   '/bingo': typeof BingoRoute
   '/openshop/app': typeof OpenshopAppRoute
   '/vendorpath/app': typeof VendorpathAppRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/best-of-jc-heights-2026': typeof BestOfJcHeights2026Route
   '/bingo': typeof BingoRoute
   '/openshop/app': typeof OpenshopAppRoute
   '/vendorpath/app': typeof VendorpathAppRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/best-of-jc-heights-2026'
     | '/bingo'
     | '/openshop/app'
     | '/vendorpath/app'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/best-of-jc-heights-2026'
     | '/bingo'
     | '/openshop/app'
     | '/vendorpath/app'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/best-of-jc-heights-2026'
     | '/bingo'
     | '/openshop/app'
     | '/vendorpath/app'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BestOfJcHeights2026Route: typeof BestOfJcHeights2026Route
   BingoRoute: typeof BingoRoute
   OpenshopAppRoute: typeof OpenshopAppRoute
   VendorpathAppRoute: typeof VendorpathAppRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/best-of-jc-heights-2026': {
+      id: '/best-of-jc-heights-2026'
+      path: '/best-of-jc-heights-2026'
+      fullPath: '/best-of-jc-heights-2026'
+      preLoaderRoute: typeof BestOfJcHeights2026RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bingo': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BestOfJcHeights2026Route: BestOfJcHeights2026Route,
   BingoRoute: BingoRoute,
   OpenshopAppRoute: OpenshopAppRoute,
   VendorpathAppRoute: VendorpathAppRoute,
