@@ -3,6 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import HeightsAwardsPromoSection from "@/components/HeightsAwardsPromoSection";
 import OpenShopSection from "@/components/OpenShopSection";
 import OpenShopFrontDoorSection from "@/components/OpenShopFrontDoorSection";
+import SmallBusinessSurveySection from "@/components/SmallBusinessSurveySection";
 import CTABanner from "@/components/CTABanner";
 import Footer from "@/components/Footer";
 
@@ -14,6 +15,7 @@ const Index = () => {
       <HeightsAwardsPromoSection />
       <OpenShopSection />
       <OpenShopFrontDoorSection />
+      <SmallBusinessSurveySection />
       <CTABanner />
       <Footer />
     </div>

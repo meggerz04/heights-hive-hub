@@ -21,3 +21,8 @@
 - [x] Add a public AI-reader guide and accurate social-image dimensions.
 - [x] Verify server-rendered metadata, business details, and homepage discovery link with JavaScript disabled; existing tests pass.
 - [ ] Publishing is required: the current live awards URL returns 404.
+
+# Homepage storefront survey announcement
+- [x] Add the supplied community announcement below existing homepage features without changing other content.
+- [x] Preserve the external survey URL and tracking parameters, opening in a new tab without an embed.
+- [x] Verify desktop and phone layout, accessibility of the link, and existing homepage content.
