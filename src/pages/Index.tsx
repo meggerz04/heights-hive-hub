@@ -13,9 +13,9 @@ const Index = () => {
       <Navbar />
       <HeroSection />
       <HeightsAwardsPromoSection />
+      <SmallBusinessSurveySection />
       <OpenShopSection />
       <OpenShopFrontDoorSection />
-      <SmallBusinessSurveySection />
       <CTABanner />
       <Footer />
     </div>
